@@ -85,3 +85,10 @@ Cotton SMUN ’26 consolidates public registration, Cloudflare R2 file handling,
    npm run dev
    ```
    Runs locally at `http://localhost:5173`.
+
+---
+
+## License
+
+Copyright (c) 2026 Sudeep J Shivashettar. **All Rights Reserved.**  
+This repository is proprietary and not open source (built for **Bishop Cotton Boys' School, Bengaluru**). No permission is granted to copy, modify, distribute, or use any part of this code without explicit written authorization.
