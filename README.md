@@ -1,55 +1,87 @@
-# Phase One Web Application
+# Cotton SMUN ’26 — Registration & Admin Platform
 
-This project is a freelance web application initialized with a full-stack structure similar to the AiCon 2026 conference portal. It provides standard configuration boilerplate for frontend and backend development.
+Official conference portal, delegate registration system, and admin dashboard built for **Bishop Cotton Boys' School Model United Nations (CoMUN) 2026**, Bengaluru.
 
-## 🚀 Setup & Local Development
+**Live Site:** https://www.cottonsmun26.com/  
+**Production Metrics:** 431 individual & 11 delegation registrations · ₹8.68 lakh in fees (₹1.68 lakh online, ₹7.0 lakh offline)
 
-### 1. Installation
-Clone the repository and install the dependencies:
-```bash
-npm install
+---
+
+## Problem & Solution
+
+School-scale MUN conferences require separate workflows for individual (single/double) delegates and school delegations, duplicate-entry prevention, document/payment-proof uploads, committee resource publishing, and transparent audit trails for faculty organizers.
+
+Cotton SMUN ’26 consolidates public registration, Cloudflare R2 file handling, online (NEFT/UTR) and offline desk payment tracking, Excel/PDF exports, and role-scoped administration (`ADMIN` and `SUPER_ADMIN`) into one full-stack web application.
+
+---
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Cotton SMUN Screenshot 1](docs/screenshots/1.png) | ![Cotton SMUN Screenshot 2](docs/screenshots/2.png) |
+| ![Cotton SMUN Screenshot 3](docs/screenshots/3.png) | ![Cotton SMUN Screenshot 4](docs/screenshots/4.png) |
+| ![Cotton SMUN Screenshot 5](docs/screenshots/5.png) | ![Cotton SMUN Screenshot 6](docs/screenshots/6.png) |
+| ![Cotton SMUN Screenshot 7](docs/screenshots/7.png) | ![Cotton SMUN Screenshot 8](docs/screenshots/8.png) |
+
+---
+
+## Features
+
+- **Individual & Institutional Registration**: Supports `SINGLE`/`DOUBLE` individual delegations with dual committee/portfolio preferences and school-level institutional delegations (`COMUN26-XXXXXX` application IDs).
+- **Duplicate Prevention**: Database-level unique constraints on delegate email/phone and institutional teacher email/phone.
+- **Online & Offline Payments**: Tracks `ONLINE` (NEFT/UTR reference + payment proof upload) and `OFFLINE` (pay-at-desk) submissions.
+- **Cloudflare R2 Storage**: Presigned uploads/downloads via AWS SDK v3 for ID proofs, payment screenshots, delegation spreadsheets (`.csv`/`.xlsx`), and downloadable conference resources.
+- **Admin & Super Admin Dashboard**: Registration analytics (Recharts), resource CMS (`ResourceCategory` / `Resource`), contact message inbox, Excel/ZIP exports (`xlsx`, `jszip`, `pdf-lib`), and full `LoginLog` / `ActivityLog` auditing.
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Frontend** | React 18, TypeScript, Vite, Tailwind CSS, React Router v6, Framer Motion, Recharts, Lucide React |
+| **Backend API** | Serverless API (`/api`), Node.js, JWT (`jsonwebtoken`), `bcryptjs`, Nodemailer / Google APIs |
+| **Database** | PostgreSQL (Neon) via Prisma ORM 5 |
+| **Object Storage** | Cloudflare R2 (`@aws-sdk/client-s3`, `@aws-sdk/s3-request-presigner`) |
+| **Exports & Documents** | `xlsx`, `jszip`, `pdf-lib`, `qrcode` |
+
+---
+
+## Project Structure
+
+```text
+├── api/                   # Serverless API handlers (admin, registration, uploads)
+├── lib/                   # Auth helpers and shared Prisma client
+├── prisma/                # PostgreSQL schema and seed script
+├── public/                # Static assets
+├── docs/screenshots/      # Application screenshots
+└── src/                   # React + TypeScript frontend
+    ├── components/        # Admin, registration, layout, and UI components
+    ├── data/              # Static configurations and committee data
+    ├── hooks/             # Custom React hooks
+    ├── pages/             # Route-level pages
+    ├── styles/            # Tailwind CSS styles
+    ├── types/             # TypeScript definitions
+    └── utils/             # API client and auth helpers
 ```
 
-### 2. Database Synchronization
-Set up your PostgreSQL database connection in a local `.env` file (see `.env.example` for details) and run the following command to sync your database schema:
-```bash
-# Generate Prisma Client
-npm run db:generate
+---
 
-# Push schema changes to your database
-npm run db:push
-```
+## Local Development
 
-### 3. Running Development Server
-Start the development server:
-```bash
-npm run dev
-```
-
-The web application runs locally at `http://localhost:5173`.
-
-## 📁 Directory Structure
-
-```
-├── api/                   # Backend Serverless API routes (for hosting platforms like Vercel)
-│   ├── ad/                # Admin authentication & data management routes
-│   └── register/          # Registration endpoint handlers
-├── lib/                   # Shared backend utility libraries
-│   ├── auth.js            # JWT verification & header authentication helpers
-│   └── prisma.js          # Shared Prisma database client instance
-├── prisma/                # Prisma configuration & SQLite/PostgreSQL schemas
-│   └── schema.prisma      # Central model definition
-├── public/                # Public assets (images, icons, etc.)
-└── src/                   # React Frontend source
-    ├── components/        # Reusable component files grouped by context
-    │   ├── admin/         # Components specific to Admin views
-    │   ├── layout/        # Site-wide layouts (Navbar, Footer, etc.)
-    │   ├── registration/  # Multi-step forms & inputs
-    │   └── ui/            # UI kit primitives (Button, Card, inputs, etc.)
-    ├── data/              # Static mock data, pricing configs, & text constants
-    ├── hooks/             # Custom React Hooks
-    ├── pages/             # Route-level views (Home, About, Admin, Contact)
-    ├── styles/            # Tailwind base & global styles
-    ├── types/             # Common TypeScript interfaces & type aliases
-    └── utils/             # Frontend helper utilities (Axios API configuration, Auth session helpers)
-```
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Configure `.env` from `.env.example` (set `DATABASE_URL`, JWT secret, R2 credentials, and mail config).
+3. Sync the database schema:
+   ```bash
+   npm run db:generate
+   npm run db:push
+   ```
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
+   Runs locally at `http://localhost:5173`.
